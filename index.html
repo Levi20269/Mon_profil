@@ -23,14 +23,21 @@
       <ul class="nav-menu">
         <li><a href="#profile">Profil</a></li>
         <li><a href="#skills">Compétences</a></li>
+        <li><a href="#certifications">Certifications</a></li>
         <li><a href="#projects">Projets</a></li>
         <li><a href="#contact">Contacts</a></li>
       </ul>
-      <button class="nav-toggle" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer le thème">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-text">Mode sombre</span>
+        </button>
+        <button class="nav-toggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
   </header>
 
@@ -38,12 +45,12 @@
     <!-- Hero / Accueil -->
     <section class="hero">
       <div class="container hero-content">
-        <h1>Bienvenue sur mon portefolio</h1><br>
+        <h1>Bienvenue sur mon portfolio</h1>
         <h2>Je suis Lacina Levi Ouattara, étudiant en BTS Informatique, passionné par le développement web, l'Intelligence Artificielle et la cybersécurité</h2>
 
         <div class="hero-buttons">
           <a href="#projects" class="btn btn-primary">Voir mes projets</a>
-          <a href="image//CV Professionnel Moderne avec en-tête bleu marine (1).pdf" class="btn btn-secondary" target="_blank" rel="noopener">Télécharger mon CV</a>
+          <a href="image/CV%20Professionnel%20Moderne%20avec%20en-t%C3%AAte%20bleu%20marine%20(1).pdf" class="btn btn-secondary" target="_blank" rel="noopener">Télécharger mon CV</a>
         </div>
       </div>
     </section>
@@ -57,7 +64,7 @@
           <img src="image/photo_5940412840000818531_m.jpg" alt="Photo de profil" class="profile-img">
           <div class="profile-text">
             <p>
-              Etudiant en BTS Informatique, option Développement d’Applications (IDA), après une première année validée.
+              Étudiant en BTS Informatique, option Développement d’Applications (IDA), après une première année validée.
             </p>
             <p>
               Je suis passionné par le développement web, l’automatisation, et la cybersécurité. J’ai déjà acquis des compétences en HTML, CSS, JavaScript, Python, Dart, et j’ai une bonne compréhension des concepts de base en développement web et en architecture logicielle.
@@ -119,12 +126,76 @@
               <li>Architecture MVC (notions)</li>
             </ul>
           </div>
+
+          <div class="skill-card">
+            <h3>Maintenance</h3>
+            <ul>
+              <li>Maintenance matérielle (PC)</li>
+              <li>Installation de systèmes et logiciels</li>
+              <li>Diagnostic et dépannage</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="skills-video">
+          <h3>Aperçu maintenance</h3>
+          <video controls playsinline preload="metadata" class="maintenance-video">
+            <source src="image/WhatsApp%20Video%202026-10-05%20at%2002.19.59.mp4" type="video/mp4" />
+            Votre navigateur ne prend pas en charge la lecture vidéo.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="section">
+      <div class="container">
+        <h2>Certifications</h2>
+        <p class="section-intro">
+          Mes certificats obtenus en développement web, réseaux et cybersécurité
+        </p>
+
+        <div class="certs-grid">
+          <article class="cert-card">
+            <h3>CSS : Premiers Pas</h3>
+            <p class="cert-meta">fata — Novembre 2026</p>
+            <a href="image/certificate-CCSW31DS0F2H-fr.pdf" target="_blank" rel="noopener" class="cert-link">Voir le certificat</a>
+          </article>
+
+          <article class="cert-card">
+            <h3>Sensibilisation à la sécurité</h3>
+            <p class="cert-meta">fata — Novembre 2026</p>
+            <a href="image/certificate-5W5QJCXP1SZN-fr.pdf" target="_blank" rel="noopener" class="cert-link">Voir le certificat</a>
+          </article>
+
+          <article class="cert-card">
+            <h3>Générateurs Python</h3>
+            <p class="cert-meta">fata — Novembre 2026</p>
+            <a href="image/certificate-DEJV5DSNRCY2-fr.pdf" target="_blank" rel="noopener" class="cert-link">Voir le certificat</a>
+          </article>
+
+          <article class="cert-card">
+            <h3>Débuter en développement web</h3>
+            <p class="cert-meta">fata — Novembre 2026</p>
+            <a href="image/certificate-MPK1DDP9JC9V-fr-1.pdf" target="_blank" rel="noopener" class="cert-link">Voir le certificat</a>
+          </article>
+
+          <article class="cert-card">
+            <h3>Notions de base sur les réseaux</h3>
+            <p class="cert-meta">Cisco Networking Academy — Août 2026</p>
+            <a href="image/cert.pdf" target="_blank" rel="noopener" class="cert-link">Voir le certificat</a>
+          </article>
+
+          <article class="cert-card">
+            <h3>Introduction à la cybersécurité</h3>
+            <p class="cert-meta">HP LIFE — Juillet 2026</p>
+            <a href="image/Introduction%20de%20sensibilisation%20%C3%A0%20la%20cybers%C3%A9curit%C3%A9.pdf" target="_blank" rel="noopener" class="cert-link">Voir le certificat</a>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Projets -->
-    <section id="projects" class="section">
+    <section id="projects" class="section bg-light">
       <div class="container">
         <h2>Projets</h2>
         <p class="section-intro">
@@ -171,8 +242,6 @@
               </p>
               <div class="project-links">
                 <a href="https://github.com/Levi20269/task_manager" target="_blank" rel="noopener">Voir le code</a>
-                <!-- Si pas de démo, retire la ligne ci-dessous -->
-                <a href="#" target="_blank" rel="noopener">Démo (à venir)</a>
               </div>
             </div>
           </article>
@@ -187,15 +256,13 @@
             <div class="project-content">
               <h3>Application d'aide pour les élèves en difficulté</h3>
               <p class="project-desc">
-                Description courte : Application mobile pour aider les élèves en difficulté à mieux comprendre leurs cours et à progresser dans leurs études.
+                Application mobile pour aider les élèves en difficulté à mieux comprendre leurs cours et à progresser dans leurs études.
               </p>
               <p class="project-tech">
                 Tech : Flutter
               </p>
               <div class="project-links">
-                <a href="" target="_blank" rel="noopener">Voir le code (bientôt disponible)</a>
-                <!-- Si pas de démo, retire la ligne ci-dessous -->
-                <a href="#" target="_blank" rel="noopener">Démo (à venir)</a>
+                <span>Code et démo bientôt disponibles</span>
               </div>
             </div>
           </article>
@@ -206,7 +273,7 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section bg-light">
+    <section id="contact" class="section">
       <div class="container">
         <h2>Contact</h2>
         <p>
@@ -216,7 +283,7 @@
           Email : <a href="mailto:ouattaralevi365@gmail.com">ouattaralevi365@gmail.com</a><br />
           GitHub : <a href="https://github.com/Levi20269" target="_blank" rel="noopener">Collaborer sur GitHub</a><br />
           LinkedIn : <a href="https://linkedin.com/in/lacina-levi-ouattara-427193394/" target="_blank" rel="noopener">Voir le profil</a><br />
-          whatsapp : <a href="https://wa.me/22565455923" target="_blank" rel="noopener">Envoyez un message</a>
+          WhatsApp : <a href="https://wa.me/22565455923" target="_blank" rel="noopener">Envoyer un message</a>
         </p>
       </div>
     </section>
