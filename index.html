@@ -2,37 +2,58 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" href="image/photo_5940412840000818531_m.jpg" type="image/x-icon" />
-  <title>Mon profil tech</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio de Lacina Levi Ouattara, étudiant en BTS IDA, passionné par le développement web et les projets utiles." />
-  <link rel="stylesheet" href="style.css" />
-  <!-- Google Fonts (optionnel) -->
+  <link rel="icon" href="image/photo_5940412840000818531_m.jpg" type="image/jpeg" />
+  <title>Lacina Levi Ouattara — Portfolio Tech &amp;</title>
+  <meta name="description" content="Portfolio de Lacina Levi Ouattara, étudiant en BTS Informatique (IDA), passionné par le développement web,mobile, l'Intelligence Artificielle et la cybersécurité." />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('portfolio-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Barre de navigation -->
-  <header class="header">
-    <nav class="nav container">
-      <a href="#" class="nav-logo">
-        <img src="image/photo_5940412840000818531_m.jpg" alt="Photo de profil" class="nav-profile-img" />
-        <span>Lacina Levi Ouattara</span>
+  <!-- Navigation -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Navigation principale">
+      <a href="#top" class="nav-logo">
+        <img src="image/photo_5940412840000818531_m.jpg" alt="Lacina Levi Ouattara" class="nav-profile-img" />
+        <span class="nav-brand-text">
+          <strong>Lacina Levi Ouattara</strong>
+        </span>
       </a>
-      <ul class="nav-menu">
-        <li><a href="#profile">Profil</a></li>
-        <li><a href="#skills">Compétences</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#projects">Projets</a></li>
-        <li><a href="#contact">Contacts</a></li>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#profile" data-i18n="navProfile">Profil</a></li>
+        <li><a href="#skills" data-i18n="navSkills">Compétences</a></li>
+        <li><a href="#certifications" data-i18n="navCertifications">Certifications</a></li>
+        <li><a href="#projects" data-i18n="navProjects">Projets</a></li>
+        <li><a href="#contact" data-i18n="navContact">Contact</a></li>
       </ul>
+
       <div class="nav-actions">
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer le thème">
-          <span class="theme-icon" aria-hidden="true">🌙</span>
-          <span class="theme-text">Mode sombre</span>
+        <button id="langToggle" class="icon-pill" type="button" aria-label="Changer de langue">
+          <span class="lang-text">FR</span>
         </button>
-        <button class="nav-toggle" aria-label="Menu">
+
+        <button id="themeToggle" class="icon-pill theme-toggle" type="button" aria-label="Changer le thème">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="theme-text" data-i18n="themeToggleDark">Mode sombre</span>
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
           <span></span>
           <span></span>
           <span></span>
@@ -41,233 +62,511 @@
     </nav>
   </header>
 
-  <main>
-    <!-- Hero / Accueil -->
+  <main id="top">
+    <!-- Hero -->
     <section class="hero">
-      <div class="container hero-content">
-        <h1>Bienvenue sur mon portfolio</h1>
-        <h2>Je suis Lacina Levi Ouattara, étudiant en BTS Informatique, passionné par le développement web, l'Intelligence Artificielle et la cybersécurité</h2>
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Disponible pour stages &amp; collaborations</span>
+          </div>
 
-        <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary">Voir mes projets</a>
-          <a href="image/CV%20Professionnel%20Moderne%20avec%20en-t%C3%AAte%20bleu%20marine%20(1).pdf" class="btn btn-secondary" target="_blank" rel="noopener">Télécharger mon CV</a>
+          <h1 class="hero-title">
+            <span class="hero-greeting" data-i18n="heroGreeting">Bonjour, je suis</span>
+            <span class="hero-name">Lacina Levi Ouattara</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Étudiant en BTS Informatique, passionné par le développement web, mobile, l’Intelligence Artificielle et la cybersécurité.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="heroPrimary">Voir mes projets</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="image/CV%20Professionnel%20Moderne%20avec%20en-t%C3%AAte%20bleu%20marine%20(1).pdf" class="btn btn-secondary" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="heroSecondary">Télécharger mon CV</span>
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/Levi20269" target="_blank" rel="noopener" class="social-chip" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com/in/lacina-levi-ouattara-427193394/" target="_blank" rel="noopener" class="social-chip" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:ouattaralevi365@gmail.com" class="social-chip" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="portrait-card">
+            <div class="portrait-frame">
+              <img src="image/photo_5940412840000818531_m.jpg" alt="Portrait de Lacina Levi Ouattara" class="portrait-img" />
+            </div>
+            <div class="portrait-meta">
+              <div class="portrait-stat">
+                <span class="stat-value">BTS Informatique</span>
+                <span class="stat-label" data-i18n="statEducation">Dév. d’Applications</span>
+              </div>
+              <div class="portrait-divider" aria-hidden="true"></div>
+              <div class="portrait-stat">
+                <span class="stat-value">6</span>
+                <span class="stat-label" data-i18n="statCerts">Certifications</span>
+              </div>
+              <div class="portrait-divider" aria-hidden="true"></div>
+              <div class="portrait-stat">
+                <span class="stat-value">Web · IA</span>
+                <span class="stat-label" data-i18n="statFocus">Cybersécurité</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Profil -->
-
     <section id="profile" class="section">
       <div class="container">
-        <h2>Profil</h2>
-        <div class="profile-content">
-          <img src="image/photo_5940412840000818531_m.jpg" alt="Photo de profil" class="profile-img">
-          <div class="profile-text">
-            <p>
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="profileEyebrow">À propos</span>
+          <h2 data-i18n="profileTitle">Profil</h2>
+        </div>
+
+        <div class="profile-bento">
+          <div class="bento-card profile-main reveal">
+            <p class="lead-paragraph" data-i18n="profileText1">
               Étudiant en BTS Informatique, option Développement d’Applications (IDA), après une première année validée.
             </p>
-            <p>
-              Je suis passionné par le développement web, l’automatisation, et la cybersécurité. J’ai déjà acquis des compétences en HTML, CSS, JavaScript, Python, Dart, et j’ai une bonne compréhension des concepts de base en développement web et en architecture logicielle.
+            <p data-i18n="profileText2">
+              Je suis passionné par le développement web, l’automatisation, et la cybersécurité. J’ai déjà acquis des compétences en HTML, CSS, JavaScript, Python et Dart, ainsi qu’une solide compréhension des concepts de base en développement web et en architecture logicielle.
             </p>
-            <p>
+            <p data-i18n="profileText3">
               Je cherche des stages, des collaborations sur des projets concrets, et des opportunités pour monter en compétence sur le déploiement et l’architecture.
             </p>
+          </div>
+
+          <div class="profile-highlights reveal">
+            <div class="bento-card highlight-item">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="highlightEduTitle">Formation</h3>
+                <p data-i18n="highlightEduDesc">BTS Informatique — Option Développement d’Applications (IDA)</p>
+              </div>
+            </div>
+
+            <div class="bento-card highlight-item">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="highlightFocusTitle">Domaines clés</h3>
+                <p data-i18n="highlightFocusDesc">Développement Web &amp; Mobile, IA, Automatisation &amp; Cybersécurité</p>
+              </div>
+            </div>
+
+            <div class="bento-card highlight-item">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="highlightGoalTitle">Objectif</h3>
+                <p data-i18n="highlightGoalDesc">Stage technique, projets concrets, déploiement &amp; architecture logicielle</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Compétences -->
-    <section id="skills" class="section bg-light">
+    <section id="skills" class="section section-alt">
       <div class="container">
-        <h2>Compétences</h2>
-
-        <div class="skills-grid">
-          <div class="skill-card">
-            <h3>Langages</h3>
-            <ul>
-              <li>HTML, CSS</li>
-              <li>JavaScript</li>
-              <li>Python</li>
-              <li>Dart</li>
-              <!-- Ajoute/modifie selon ce que tu connais -->
-            </ul>
-          </div>
-
-          <div class="skill-card">
-            <h3>Frameworks / Bibliothèques</h3>
-            <ul>
-              <li>Flutter (bases)</li>
-              <li>Node.js (bases)</li>
-              <li>Django (bases)</li>
-            </ul>
-          </div>
-
-          <div class="skill-card">
-            <h3>Outils</h3>
-            <ul>
-              <li>Git, GitHub</li>
-              <li>VS Code</li>
-              <li>Figma</li>
-                <li>Canva</li>              
-              <li>Linux (bases)</li>
-              <li>PyCharm (base)</li>
-              <li>Vercel</li>
-              <li>Netlify</li>
-              
-            </ul>
-          </div>
-
-          <div class="skill-card">
-            <h3>Concepts</h3>
-            <ul>
-              <li>Bases de données relationnelles</li>
-              <li>API REST (notions)</li>
-              <li>Architecture MVC (notions)</li>
-            </ul>
-          </div>
-
-          <div class="skill-card">
-            <h3>Maintenance</h3>
-            <ul>
-              <li>Maintenance matérielle (PC)</li>
-              <li>Installation de systèmes et logiciels</li>
-              <li>Diagnostic et dépannage</li>
-            </ul>
-          </div>
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="skillsEyebrow">Stack &amp; Savoir-faire</span>
+          <h2 data-i18n="skillsTitle">Compétences</h2>
+          <p class="section-intro" data-i18n="skillsIntro">
+            Technologies, outils et fondamentaux techniques que je pratique au quotidien.
+          </p>
         </div>
 
-        <div class="skills-video">
-          <h3>Aperçu maintenance</h3>
-          <video controls playsinline preload="metadata" class="maintenance-video">
-            <source src="image/WhatsApp%20Video%202026-10-05%20at%2002.19.59.mp4" type="video/mp4" />
-            Votre navigateur ne prend pas en charge la lecture vidéo.
-          </video>
+        <div class="skills-grid">
+          <article class="bento-card skill-card reveal">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <h3 data-i18n="skillsLangTitle">Langages</h3>
+            </div>
+            <div class="pill-group">
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Dart</span>
+            </div>
+          </article>
+
+          <article class="bento-card skill-card reveal">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+                  <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+                  <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+                  <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+                </svg>
+              </span>
+              <h3 data-i18n="skillsFrameworkTitle">Frameworks &amp; Bibliothèques</h3>
+            </div>
+            <div class="pill-group">
+              <span class="tech-pill" data-i18n="skillFlutter">Flutter (bases)</span>
+              <span class="tech-pill" data-i18n="skillNode">Node.js (bases)</span>
+              <span class="tech-pill" data-i18n="skillDjango">Django (bases)</span>
+            </div>
+          </article>
+
+          <article class="bento-card skill-card reveal">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </span>
+              <h3 data-i18n="skillsToolsTitle">Outils &amp; Plateformes</h3>
+            </div>
+            <div class="pill-group">
+              <span class="tech-pill">Git &amp; GitHub</span>
+              <span class="tech-pill">VS Code</span>
+              <span class="tech-pill">Figma</span>
+              <span class="tech-pill">Canva</span>
+              <span class="tech-pill" data-i18n="skillLinux">Linux (bases)</span>
+              <span class="tech-pill" data-i18n="skillPycharm">PyCharm (bases)</span>
+              <span class="tech-pill">Vercel</span>
+              <span class="tech-pill">Netlify</span>
+            </div>
+          </article>
+
+          <article class="bento-card skill-card reveal">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                </svg>
+              </span>
+              <h3 data-i18n="skillsConceptsTitle">Concepts</h3>
+            </div>
+            <div class="pill-group">
+              <span class="tech-pill" data-i18n="skillDb">Bases de données relationnelles</span>
+              <span class="tech-pill" data-i18n="skillApi">API REST (notions)</span>
+              <span class="tech-pill" data-i18n="skillMvc">Architecture MVC (notions)</span>
+            </div>
+          </article>
+
+          <article class="bento-card skill-card skill-card-wide reveal">
+            <div class="skill-wide-grid">
+              <div class="skill-wide-info">
+                <div class="card-head">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                      <line x1="8" y1="21" x2="16" y2="21"></line>
+                      <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                  </span>
+                  <h3 data-i18n="skillsMaintenanceTitle">Maintenance &amp; Systèmes</h3>
+                </div>
+                <p class="skill-wide-desc" data-i18n="skillsMaintenanceDesc">
+                  Intervention pratique sur poste de travail : entretien matériel, installation de systèmes d’exploitation et résolution de pannes.
+                </p>
+                <div class="pill-group">
+                  <span class="tech-pill" data-i18n="skillHw">Maintenance matérielle (PC)</span>
+                  <span class="tech-pill" data-i18n="skillOs">Installation de systèmes &amp; logiciels</span>
+                  <span class="tech-pill" data-i18n="skillDiag">Diagnostic et dépannage</span>
+                </div>
+              </div>
+
+              <div class="skills-video-wrap">
+                <span class="video-label" data-i18n="skillsVideoLabel">Aperçu maintenance</span>
+                <video controls playsinline preload="metadata" class="maintenance-video">
+                  <source src="image/WhatsApp%20Video%202026-10-05%20at%2002.19.59.mp4" type="video/mp4" />
+                  Votre navigateur ne prend pas en charge la lecture vidéo.
+                </video>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- Certifications -->
     <section id="certifications" class="section">
       <div class="container">
-        <h2>Certifications</h2>
-        <p class="section-intro">
-          Mes certificats obtenus en développement web, réseaux et cybersécurité
-        </p>
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="certsEyebrow">Parcours certifié</span>
+          <h2 data-i18n="certsTitle">Certifications</h2>
+          <p class="section-intro" data-i18n="certsIntro">
+            Mes certificats obtenus en développement web, réseaux et cybersécurité.
+          </p>
+        </div>
 
         <div class="certs-grid">
-          <article class="cert-card">
-            <h3>CSS : Premiers Pas</h3>
-            <p class="cert-meta">fata — Novembre 2026</p>
-            <a href="image/certificate-CCSW31DS0F2H-fr.pdf" target="_blank" rel="noopener" class="cert-link">Voir le certificat</a>
+          <article class="bento-card cert-card reveal">
+            <div class="cert-top">
+              <span class="issuer-badge">fata</span>
+              <span class="cert-date" data-i18n="certDateNov2026">Novembre 2026</span>
+            </div>
+            <h3 data-i18n="cert1Title">CSS : Premiers Pas</h3>
+            <a href="image/certificate-CCSW31DS0F2H-fr.pdf" target="_blank" rel="noopener" class="cert-link">
+              <span data-i18n="certView">Voir le certificat</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
           </article>
 
-          <article class="cert-card">
-            <h3>Sensibilisation à la sécurité</h3>
-            <p class="cert-meta">fata — Novembre 2026</p>
-            <a href="image/certificate-5W5QJCXP1SZN-fr.pdf" target="_blank" rel="noopener" class="cert-link">Voir le certificat</a>
+          <article class="bento-card cert-card reveal">
+            <div class="cert-top">
+              <span class="issuer-badge">fata</span>
+              <span class="cert-date" data-i18n="certDateNov2026">Novembre 2026</span>
+            </div>
+            <h3 data-i18n="cert2Title">Sensibilisation à la sécurité</h3>
+            <a href="image/certificate-5W5QJCXP1SZN-fr.pdf" target="_blank" rel="noopener" class="cert-link">
+              <span data-i18n="certView">Voir le certificat</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
           </article>
 
-          <article class="cert-card">
-            <h3>Générateurs Python</h3>
-            <p class="cert-meta">fata — Novembre 2026</p>
-            <a href="image/certificate-DEJV5DSNRCY2-fr.pdf" target="_blank" rel="noopener" class="cert-link">Voir le certificat</a>
+          <article class="bento-card cert-card reveal">
+            <div class="cert-top">
+              <span class="issuer-badge">fata</span>
+              <span class="cert-date" data-i18n="certDateNov2026">Novembre 2026</span>
+            </div>
+            <h3 data-i18n="cert3Title">Générateurs Python</h3>
+            <a href="image/certificate-DEJV5DSNRCY2-fr.pdf" target="_blank" rel="noopener" class="cert-link">
+              <span data-i18n="certView">Voir le certificat</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
           </article>
 
-          <article class="cert-card">
-            <h3>Débuter en développement web</h3>
-            <p class="cert-meta">fata — Novembre 2026</p>
-            <a href="image/certificate-MPK1DDP9JC9V-fr-1.pdf" target="_blank" rel="noopener" class="cert-link">Voir le certificat</a>
+          <article class="bento-card cert-card reveal">
+            <div class="cert-top">
+              <span class="issuer-badge">fata</span>
+              <span class="cert-date" data-i18n="certDateNov2026">Novembre 2026</span>
+            </div>
+            <h3 data-i18n="cert4Title">Débuter en développement web</h3>
+            <a href="image/certificate-MPK1DDP9JC9V-fr-1.pdf" target="_blank" rel="noopener" class="cert-link">
+              <span data-i18n="certView">Voir le certificat</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
           </article>
 
-          <article class="cert-card">
-            <h3>Notions de base sur les réseaux</h3>
-            <p class="cert-meta">Cisco Networking Academy — Août 2026</p>
-            <a href="image/cert.pdf" target="_blank" rel="noopener" class="cert-link">Voir le certificat</a>
+          <article class="bento-card cert-card reveal">
+            <div class="cert-top">
+              <span class="issuer-badge issuer-cisco">Cisco Networking Academy</span>
+              <span class="cert-date" data-i18n="certDateAug2026">Août 2026</span>
+            </div>
+            <h3 data-i18n="cert5Title">Notions de base sur les réseaux</h3>
+            <a href="image/cert.pdf" target="_blank" rel="noopener" class="cert-link">
+              <span data-i18n="certView">Voir le certificat</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
           </article>
 
-          <article class="cert-card">
-            <h3>Introduction à la cybersécurité</h3>
-            <p class="cert-meta">HP LIFE — Juillet 2026</p>
-            <a href="image/Introduction%20de%20sensibilisation%20%C3%A0%20la%20cybers%C3%A9curit%C3%A9.pdf" target="_blank" rel="noopener" class="cert-link">Voir le certificat</a>
+          <article class="bento-card cert-card reveal">
+            <div class="cert-top">
+              <span class="issuer-badge issuer-hp">HP LIFE</span>
+              <span class="cert-date" data-i18n="certDateJul2026">Juillet 2026</span>
+            </div>
+            <h3 data-i18n="cert6Title">Introduction à la cybersécurité</h3>
+            <a href="image/Introduction%20de%20sensibilisation%20%C3%A0%20la%20cybers%C3%A9curit%C3%A9.pdf" target="_blank" rel="noopener" class="cert-link">
+              <span data-i18n="certView">Voir le certificat</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
           </article>
         </div>
       </div>
     </section>
 
     <!-- Projets -->
-    <section id="projects" class="section bg-light">
+    <section id="projects" class="section section-alt">
       <div class="container">
-        <h2>Projets</h2>
-        <p class="section-intro">
-          Quelques projets sur lesquels j’ai travaillé, avec des liens vers le code
-        </p>
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="projectsEyebrow">Réalisations</span>
+          <h2 data-i18n="projectsTitle">Projets</h2>
+          <p class="section-intro" data-i18n="projectsIntro">
+            Quelques projets sur lesquels j’ai travaillé, avec des liens vers le code source.
+          </p>
+        </div>
 
         <div class="projects-grid">
           <!-- Projet 1 -->
-          <article class="project-card">
-            <img
-              src="image/e03ee403-8c7a-47bb-994f-0a4d50a08d5e.png"
-              alt="Aperçu du projet 1"
-              class="project-img"
-              
-            />
+          <article class="bento-card project-card reveal">
+            <button type="button" class="project-media" data-lightbox-src="image/e03ee403-8c7a-47bb-994f-0a4d50a08d5e.png" data-lightbox-alt="Générateur de mot de passe Python" aria-label="Agrandir l'aperçu du projet Générateur de mot de passe">
+              <img
+                src="image/e03ee403-8c7a-47bb-994f-0a4d50a08d5e.png"
+                alt="Aperçu du Générateur de mot de passe"
+                class="project-img"
+                loading="lazy"
+              />
+              <span class="media-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                  <path d="M11 8v6"></path>
+                  <path d="M8 11h6"></path>
+                </svg>
+              </span>
+            </button>
             <div class="project-content">
-              <h3>Générateur de mot de passe</h3>
-              <p class="project-desc">
-                Court résumé du projet : Générateur de mot_de_passe pour un débutant en programmation 😁
+              <div class="project-tags">
+                <span class="tech-pill tech-pill-accent">Python</span>
+                <span class="status-tag" data-i18n="statusOpenSource">Open Source</span>
+              </div>
+              <h3 data-i18n="project1Title">Générateur de mot de passe</h3>
+              <p class="project-desc" data-i18n="project1Desc">
+                Script Python simple et personnalisable pour générer des mots de passe sécurisés tout en consolidant les bases de la programmation.
               </p>
-              <p class="project-tech">
-                Tech : python
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/Levi20269/mot_de_passe" target="_blank" rel="noopener">Voir le code</a>
+              <div class="project-footer">
+                <a href="https://github.com/Levi20269/mot_de_passe" target="_blank" rel="noopener" class="project-link">
+                  <span data-i18n="projectLinkCode">Voir le code</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
               </div>
             </div>
           </article>
 
           <!-- Projet 2 -->
-          <article class="project-card">
-            <img
-              src="image/dart.png"
-              alt="Aperçu du projet 2"
-              class="project-img"
-            />
+          <article class="bento-card project-card reveal">
+            <button type="button" class="project-media" data-lightbox-src="image/dart.png" data-lightbox-alt="Gestionnaire de tâches en Dart" aria-label="Agrandir l'aperçu du projet Gestionnaire de tâches">
+              <img
+                src="image/dart.png"
+                alt="Aperçu du Gestionnaire de tâches en Dart"
+                class="project-img"
+                loading="lazy"
+              />
+              <span class="media-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                  <path d="M11 8v6"></path>
+                  <path d="M8 11h6"></path>
+                </svg>
+              </span>
+            </button>
             <div class="project-content">
-              <h3>Application de gestion de tâches</h3>
-              <p class="project-desc">
-                Description courte : Gestionnaire de tâches en ligne de commande (CLI) développé avec Dart
+              <div class="project-tags">
+                <span class="tech-pill tech-pill-accent">Dart</span>
+                <span class="tech-pill">CLI</span>
+                <span class="status-tag" data-i18n="statusOpenSource">Open Source</span>
+              </div>
+              <h3 data-i18n="project2Title">Application de gestion de tâches</h3>
+              <p class="project-desc" data-i18n="project2Desc">
+                Gestionnaire de tâches en ligne de commande développé avec Dart pour ajouter, suivre et organiser ses priorités depuis le terminal.
               </p>
-              <p class="project-tech">
-                Tech : Dart
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/Levi20269/task_manager" target="_blank" rel="noopener">Voir le code</a>
+              <div class="project-footer">
+                <a href="https://github.com/Levi20269/task_manager" target="_blank" rel="noopener" class="project-link">
+                  <span data-i18n="projectLinkCode">Voir le code</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
               </div>
             </div>
           </article>
 
-
-          <article class="project-card">
-            <img
-              src="image/mon.webp"    
-              alt="Aperçu du projet 3"
-              class="project-img"
-            />
+          <!-- Projet 3 -->
+          <article class="bento-card project-card reveal">
+            <button type="button" class="project-media project-media-contain" data-lightbox-src="image/mon.webp" data-lightbox-alt="Mon Répétiteur — Application d'aide pour les élèves" aria-label="Agrandir l'aperçu du projet Application d'aide pour les élèves">
+              <img
+                src="image/mon.webp"
+                alt="Aperçu de Mon Répétiteur"
+                class="project-img"
+                loading="lazy"
+              />
+              <span class="media-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                  <path d="M11 8v6"></path>
+                  <path d="M8 11h6"></path>
+                </svg>
+              </span>
+            </button>
             <div class="project-content">
-              <h3>Application d'aide pour les élèves en difficulté</h3>
-              <p class="project-desc">
-                Application mobile pour aider les élèves en difficulté à mieux comprendre leurs cours et à progresser dans leurs études.
+              <div class="project-tags">
+                <span class="tech-pill tech-pill-accent">Flutter</span>
+                <span class="status-tag status-tag-wip" data-i18n="statusWip">En développement</span>
+              </div>
+              <h3 data-i18n="project3Title">Application d'aide pour les élèves en difficulté</h3>
+              <p class="project-desc" data-i18n="project3Desc">
+                Application mobile conçue pour accompagner les élèves en difficulté afin de mieux comprendre leurs cours et progresser dans leurs études.
               </p>
-              <p class="project-tech">
-                Tech : Flutter
-              </p>
-              <div class="project-links">
-                <span>Code et démo bientôt disponibles</span>
+              <div class="project-footer">
+                <span class="project-pending" data-i18n="projectLinkSoon">Code et démo bientôt disponibles</span>
               </div>
             </div>
           </article>
-
-          <!-- Ajoute d’autres projets en copiant/collant un bloc <article> -->
         </div>
       </div>
     </section>
@@ -275,25 +574,107 @@
     <!-- Contact -->
     <section id="contact" class="section">
       <div class="container">
-        <h2>Contact</h2>
-        <p>
-          Tu as un projet, une opportunité de stage ou simplement une question ? N’hésite pas à m’écrire
-        </p>
-        <p>
-          Email : <a href="mailto:ouattaralevi365@gmail.com">ouattaralevi365@gmail.com</a><br />
-          GitHub : <a href="https://github.com/Levi20269" target="_blank" rel="noopener">Collaborer sur GitHub</a><br />
-          LinkedIn : <a href="https://linkedin.com/in/lacina-levi-ouattara-427193394/" target="_blank" rel="noopener">Voir le profil</a><br />
-          WhatsApp : <a href="https://wa.me/22565455923" target="_blank" rel="noopener">Envoyer un message</a>
-        </p>
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="contactEyebrow">Restons en contact</span>
+          <h2 data-i18n="contactTitle">Contact</h2>
+          <p class="section-intro" data-i18n="contactIntro">
+            Tu as un projet, une opportunité de stage ou simplement une question ? N’hésite pas à m’écrire.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="bento-card contact-card reveal">
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label" data-i18n="contactEmailLabel">Email</span>
+              <a href="mailto:ouattaralevi365@gmail.com" class="contact-value">ouattaralevi365@gmail.com</a>
+            </div>
+            <button type="button" class="copy-btn" id="copyEmailBtn" data-copy="ouattaralevi365@gmail.com" aria-label="Copier l'adresse email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <span data-i18n="copyLabel">Copier</span>
+            </button>
+          </div>
+
+          <a href="https://github.com/Levi20269" target="_blank" rel="noopener" class="bento-card contact-card contact-card-link reveal">
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value" data-i18n="contactGithubText">Collaborer sur GitHub</span>
+            </div>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+
+          <a href="https://linkedin.com/in/lacina-levi-ouattara-427193394/" target="_blank" rel="noopener" class="bento-card contact-card contact-card-link reveal">
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value" data-i18n="contactLinkedInText">Voir le profil</span>
+            </div>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+
+          <a href="https://wa.me/22565455923" target="_blank" rel="noopener" class="bento-card contact-card contact-card-link reveal">
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path>
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label">WhatsApp</span>
+              <span class="contact-value" data-i18n="contactWhatsAppText">Envoyer un message</span>
+            </div>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>© 2026 Lacina Levi Ouattara – Portfolio de Levi</p>
+    <div class="container footer-inner">
+      <p data-i18n="footerText">© 2026 Lacina Levi Ouattara — Portfolio étudiant BTS IDA</p>
+      <a href="#top" class="back-to-top" data-i18n="backToTop">Haut de page ↑</a>
     </div>
   </footer>
+
+  <!-- Lightbox Modal pour les aperçus projets -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Aperçu agrandi">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer l'aperçu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+    <img src="" alt="" id="lightboxImg" class="lightbox-img" />
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
